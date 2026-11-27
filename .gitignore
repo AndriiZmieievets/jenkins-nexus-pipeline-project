@@ -1,0 +1,8 @@
+target/
+*.war
+*.jar
+*class
+.idea/
+.vscode/
+pom.txt.1
+.env
