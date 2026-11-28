@@ -46,11 +46,11 @@
     <distributionManagement>
         <snapshotRepository>
             <id>nexusRepo</id>
-            <url>http://192.168.1.118:8081/repository/maven-snapshots/</url>
+            <url>http://192.168.1.118:8081/repository/netflix/</url>
         </snapshotRepository>
         <repository>
             <id>nexusRepo</id>
-            <url>http://192.168.1.118:8081/repository/maven-releases/</url>
+            <url>http://192.168.1.118:8081/repository/netflix/</url>
         </repository>
     </distributionManagement>
 </project>
