@@ -2,7 +2,7 @@ pipeline {
     agent any
     
     tools {
-        maven 'maven'
+        maven 'Maven'
     }
 
 
@@ -25,30 +25,26 @@ pipeline {
         
         stage('checkout from Git') {
             steps {
-                git branch: 'main', url: 'https://github.com/AndriiZmieievets/jenkins-nexus-pipeline-project.git'
+                git branch: 'main',
+                    url: 'https://github.com/AndriiZmieievets/jenkins-nexus-pipeline-project.git'
             }
         }
         stage('build') {
             steps {
-                dir('webapp'){
-                sh 'mvn package'
-                }
+                sh 'mvn clean package -DskipTests'  
             }
         }
         stage('test') {
             steps {
-                dir('webapp'){
                 sh 'mvn test'
                 }
             }
-        }
+        
 
         stage ('SonarQube analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-server') {
-                  dir('webapp'){
-                  sh 'mvn -U clean install sonar:sonar'
-                }
+                  sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
             }
         }
         }                
@@ -56,7 +52,7 @@ pipeline {
         stage ('Quality Gate') {
             steps {
                 script {
-                    waitForQualityGate abortPipeline: false, credentialsId: 'sonarqube-token'
+                    waitForQualityGate abortPipeline: true, credentialsId: 'sonarqube-token'
                 }
             }
         }
