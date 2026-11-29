@@ -9,7 +9,7 @@ pipeline {
     environment {
         SCANNER_HOME = tool 'sonar-scanner'
         APP_NAME = 'webpage-nexus-pipeline'
-        RELEASE = '1.0.0'
+        RELEASE = '1.0'
         DOCKER_USER = 'andriizmiieievets'
         DOCKER_PASS = 'dockerhub_token'
         IMAGE_NAME = "${DOCKER_USER}" + "/" + "${APP_NAME}"
