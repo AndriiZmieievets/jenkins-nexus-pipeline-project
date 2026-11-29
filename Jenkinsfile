@@ -124,7 +124,7 @@ pipeline {
                 body: "Project: ${env.JOB_NAME}<br/>" +
                       "Build number: ${env.BUILD_NUMBER}<br/>" +
                       "URL: ${env.BUILD_URL}<br/>",
-                to: 'autsuyu@gmail.com'
+                to: 'autsuyu@gmail.com',
                 attachmentsPattern: 'trivyfs.txt,trivyimage.txt'
             
         }
