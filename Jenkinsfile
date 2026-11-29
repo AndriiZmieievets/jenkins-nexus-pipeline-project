@@ -71,13 +71,33 @@ pipeline {
             }
     }
  
-        stage('Docker Build & Push image') {
+        stage('Docker Build image') {
             steps {
                 script { 
                     docker.withRegistry('',DOCKER_PASS) {
                         docker_image = docker.build "${IMAGE_NAME}"
                     }
-                    docker.withRegistry('',DOCKER_PASS) {
+                    
+                }
+            }
+        }
+
+        
+
+        stage('Trivy scan image') {
+            steps {
+                script {
+                    sh "docker run -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image andriizmiieievets/webpage-nexus-pipeline:latest --scanners vuln --no-progress --exit-code 0 --severity HIGH,CRITICAL"
+
+             }
+           }
+        }
+
+
+        stage('Docker push') {
+            steps {
+                script {
+        docker.withRegistry('',DOCKER_PASS) {
                         docker_image.push("${IMAGE_TAG}")
                         docker_image.push('latest')
                     }
@@ -85,14 +105,8 @@ pipeline {
             }
         }
 
-        stage('Trivy scan image') {
-            steps {
-                script {
-                    sh "docker run -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image andriizmiieievets/webpage-nexus-pipeline:latest --scanners vuln --no-progress --exit-code 0 --severity HIGH,CRITICAL"
 
-           }
-          }
-        }
+                    
         stage('cleanup artifacts'){
             steps {
                 script {
@@ -106,6 +120,6 @@ pipeline {
 }
 
         
-    }
-}
+    
+
 
