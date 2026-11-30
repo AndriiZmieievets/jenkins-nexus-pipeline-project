@@ -67,7 +67,7 @@ pipeline {
 
         stage('Trivy fs Scan') {
             steps {
-                sh 'docker run --rm -v $PWD:/src aquasec/trivy fs /src --severity HIGH,CRITICAL --exit-code 1 '
+                sh 'docker run --rm -v $PWD:/src aquasec/trivy fs /src --severity HIGH,CRITICAL --exit-code 1 > trivyfs.txt'
             }
     }
  
@@ -87,7 +87,7 @@ pipeline {
         stage('Trivy scan image') {
             steps {
                 script {
-                    sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image andriizmiieievets/webpage-nexus-pipeline:latest --scanners vuln --no-progress --exit-code 0 --severity HIGH,CRITICAL"
+                    sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image andriizmiieievets/webpage-nexus-pipeline:latest --scanners vuln --no-progress --exit-code 0 --severity HIGH,CRITICAL > trivyimage.txt"
 
              }
            }
