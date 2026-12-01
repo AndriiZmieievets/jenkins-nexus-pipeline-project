@@ -116,7 +116,23 @@ pipeline {
                 }
             }
         }
-    } 
+
+
+
+        stage('Kubernetes deployment'){
+          steps {
+            script {
+              dir('Kubernetes') {
+                kubeconfig(credentialsId: 'Kuber', serverUrl: '') {
+                sh 'kubectl apply -f deployment.yaml'
+                sh 'kubectl apply -f service.yaml'
+                sh 'kubectl rollout restart deployment.apps/netflix-deployment'
+                }
+             }
+          }
+       }
+    }
+}
     post {
         always {
             emailext attachLog: true, 
@@ -129,6 +145,8 @@ pipeline {
             
         }
     }
+
+
 }
 
         
