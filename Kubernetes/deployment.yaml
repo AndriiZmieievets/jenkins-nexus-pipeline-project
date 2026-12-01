@@ -18,6 +18,6 @@ spec:
       containers:
       - name: netflix-app
         image: andriizmiieievets/webpage-nexus-pipeline:latest
-        imagePullPolicy: always
+        imagePullPolicy: Always
         ports:
         - containerPort: 8080
